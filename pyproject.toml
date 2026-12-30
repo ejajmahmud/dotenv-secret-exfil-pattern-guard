@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dotenv-secret-exfil-pattern-guard"
+version = "0.1.0"
+description = "Scans agent shell commands, Python snippets, and HTTP payloads for .env reads, ~/.ssh/~/.aws access, env dumps, and secret exfiltration"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+dotenv-secret-exfil-pattern-guard = "dotenv_secret_exfil_pattern_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dotenv_secret_exfil_pattern_guard*"]
